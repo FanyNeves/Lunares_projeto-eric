@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="titulo-pagina">{{titulo}}</h2>
+    {{#if pode.criar}}
+    <a href="/{{chave}}/novo" class="btn btn-lunares">{{rotuloNovo}}</a>
+    {{/if}}
+</div>
+
+<div class="cartao p-0">
+    {{#if linhas.length}}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr class="text-secondary small text-uppercase">
+                    {{#each rotulosDasColunas}}
+                    <th>{{this}}</th>
+                    {{/each}}
+                    {{#if pode.editar}}<th class="text-end">Ações</th>{{else if pode.excluir}}<th class="text-end">Ações</th>{{/if}}
+                </tr>
+            </thead>
+            <tbody>
+                {{#each linhas}}
+                <tr>
+                    {{#each celulas}}
+                    <td>{{this}}</td>
+                    {{/each}}
+                    {{#if ../pode.editar}}
+                    <td class="text-end text-nowrap">
+                        <a href="/{{../chave}}/{{id}}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
+                        {{#if ../pode.excluir}}
+                        <form method="POST" action="/{{../chave}}/{{id}}/excluir" class="d-inline"
+                            onsubmit="return confirm('Tem certeza que deseja excluir este registro?')">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                        </form>
+                        {{/if}}
+                    </td>
+                    {{else if ../pode.excluir}}
+                    <td class="text-end text-nowrap">
+                        <form method="POST" action="/{{../chave}}/{{id}}/excluir" class="d-inline"
+                            onsubmit="return confirm('Tem certeza que deseja excluir este registro?')">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                        </form>
+                    </td>
+                    {{/if}}
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="text-center text-muted p-5 mb-0">Nenhum registro encontrado.</p>
+    {{/if}}
+</div>

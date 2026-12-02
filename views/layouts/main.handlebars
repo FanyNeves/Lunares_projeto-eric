@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunares - Gestão Acadêmica</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/estilo.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark barra-lunares">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="/">&#9790; Lunares</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav me-auto">
+                    {{#each menu}}
+                    <li class="nav-item">
+                        <a class="nav-link {{#if ativo}}active{{/if}}" href="{{url}}">{{titulo}}</a>
+                    </li>
+                    {{/each}}
+                </ul>
+                {{#if usuarioLogado}}
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 gap-lg-3 text-white">
+                    <span class="small">
+                        {{usuarioLogado.nome}}
+                        <span class="badge selo-perfil">{{usuarioLogado.perfil}}</span>
+                    </span>
+                    <form method="POST" action="/logout">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Sair</button>
+                    </form>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container conteudo-principal">
+        {{#if mensagem}}
+        <div class="alert alert-{{mensagem.tipo}} alert-dismissible fade show" role="alert">
+            {{mensagem.texto}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+        {{/if}}
+
+        {{{body}}}
+    </main>
+
+    <footer class="rodape text-center">
+        &copy; {{anoAtual}} Projeto Lunares - IFPE Jaboatão
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

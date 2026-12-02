@@ -1,0 +1,27 @@
+<div class="text-center my-4">
+    <h1 class="titulo-home">Bem-vindo(a), {{usuarioLogado.nome}}</h1>
+    <p class="lead texto-home">Sistema de gestão de horários, salas e disciplinas.</p>
+</div>
+
+<div class="row g-3 justify-content-center">
+    {{#each menu}}
+    <div class="col-sm-6 col-lg-4">
+        <div class="card cartao-atalho h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{titulo}}</h5>
+                <p class="card-text text-muted flex-grow-1">{{descricao}}</p>
+                <a href="{{url}}" class="btn btn-lunares-suave align-self-start">Acessar</a>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>
+
+<div class="cartao mt-5">
+    <h3 class="h5">Equipe do Projeto</h3>
+    <ul class="mb-0">
+        <li>Ana Laura de Souza França</li>
+        <li>Maria Helena Oliveira Felix da Silva</li>
+        <li>Fany Neves da Vera Cruz</li>
+    </ul>
+</div>

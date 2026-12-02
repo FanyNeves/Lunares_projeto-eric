@@ -1,0 +1,114 @@
+:root {
+    --lunares-fundo: #c2c4e5;
+    --lunares-principal: #8184b7;
+    --lunares-principal-escuro: #6a6da0;
+    --lunares-suave: #ebd5ff;
+    --lunares-texto: #2b2d42;
+}
+
+body {
+    background-color: var(--lunares-fundo);
+    color: var(--lunares-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-lunares {
+    background-color: var(--lunares-principal);
+}
+
+.barra-lunares .nav-link.active {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.selo-perfil {
+    background-color: var(--lunares-suave);
+    color: var(--lunares-texto);
+}
+
+.conteudo-principal {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.rodape {
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: #4a4c70;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Cartão branco usado em listas e formulários */
+.cartao {
+    background-color: #fff;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(43, 45, 66, 0.12);
+    overflow: hidden;
+}
+
+.cartao-login {
+    width: 100%;
+    max-width: 400px;
+    margin: 1rem;
+}
+
+.logo-lua {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--lunares-principal);
+}
+
+.titulo-pagina {
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+.titulo-home {
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.texto-home {
+    color: #fff;
+}
+
+.cartao-atalho {
+    border: 0;
+    border-radius: 0.75rem;
+}
+
+/* Botões */
+.btn-lunares {
+    background-color: var(--lunares-principal);
+    border-color: var(--lunares-principal);
+    color: #fff;
+}
+
+.btn-lunares:hover,
+.btn-lunares:focus {
+    background-color: var(--lunares-principal-escuro);
+    border-color: var(--lunares-principal-escuro);
+    color: #fff;
+}
+
+.btn-lunares-suave {
+    background-color: var(--lunares-suave);
+    color: var(--lunares-texto);
+}
+
+.btn-lunares-suave:hover {
+    background-color: #dcbdf7;
+    color: var(--lunares-texto);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lunares-principal);
+    box-shadow: 0 0 0 0.2rem rgba(129, 132, 183, 0.25);
+}

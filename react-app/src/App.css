@@ -1,0 +1,53 @@
+:root {
+  --fundo: #c2c4e5;
+  --principal: #8184b7;
+  --suave: #ebd5ff;
+  --texto: #2b2d42;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.pagina { max-width: 860px; margin: 0 auto; padding: 0 16px 32px; }
+
+.cabecalho { text-align: center; padding: 32px 0 20px; color: #fff; }
+.cabecalho h1 { margin: 0; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.cabecalho p { margin: 4px 0 0; }
+
+.cartao {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(43, 45, 66, 0.12);
+}
+
+.campo-busca {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.campo-busca:focus { outline: 2px solid var(--principal); border-color: var(--principal); }
+
+.tabela-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #eee; }
+th { font-size: 0.75rem; text-transform: uppercase; color: #6c757d; }
+tbody tr:hover { background: #f6f4fb; }
+.destaque { font-weight: 600; }
+.coluna-numero { text-align: right; }
+
+.selo { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.selo-disponivel { background: #d1f2de; color: #146c3c; }
+.selo-ocupada { background: #fbd9dc; color: #9b1c2b; }
+
+.aviso { text-align: center; color: #6c757d; padding: 24px 0; margin: 0; }
+.aviso-erro { color: #9b1c2b; }

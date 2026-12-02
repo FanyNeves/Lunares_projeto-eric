@@ -1,0 +1,24 @@
+<div class="cartao cartao-login">
+    <div class="text-center mb-4">
+        <div class="logo-lua">&#9790;</div>
+        <h1 class="h3 mb-1">Lunares</h1>
+        <p class="text-muted mb-0">Horários, salas e disciplinas</p>
+    </div>
+
+    {{#if mensagemDeErro}}
+    <div class="alert alert-danger" role="alert">{{mensagemDeErro}}</div>
+    {{/if}}
+
+    <form method="POST" action="/login">
+        <div class="mb-3">
+            <label for="email" class="form-label">E-mail institucional</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{email}}"
+                placeholder="exemplo@ifpe.edu.br" required autofocus>
+        </div>
+        <div class="mb-4">
+            <label for="senha" class="form-label">Senha</label>
+            <input type="password" class="form-control" id="senha" name="senha" required>
+        </div>
+        <button type="submit" class="btn btn-lunares w-100">Entrar</button>
+    </form>
+</div>

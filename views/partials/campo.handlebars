@@ -1,0 +1,35 @@
+<div class="mb-3">
+    {{#if (eq tipo 'checkbox')}}
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="{{nome}}" name="{{nome}}" {{#if valor}}checked{{/if}}>
+        <label class="form-check-label" for="{{nome}}">{{rotulo}}</label>
+    </div>
+    {{else}}
+    <label for="{{nome}}" class="form-label">
+        {{rotulo}}{{#if obrigatorio}} <span class="text-danger">*</span>{{/if}}
+    </label>
+
+    {{#if (eq tipo 'select')}}
+    <select class="form-select" id="{{nome}}" name="{{nome}}" {{#if obrigatorio}}required{{/if}}>
+        <option value="">Selecione...</option>
+        {{#each opcoes}}
+        <option value="{{valor}}" {{#if selecionado}}selected{{/if}}>{{rotulo}}</option>
+        {{/each}}
+    </select>
+    {{else if (eq tipo 'multiselect')}}
+    <select class="form-select" id="{{nome}}" name="{{nome}}" multiple size="6">
+        {{#each opcoes}}
+        <option value="{{valor}}" {{#if selecionado}}selected{{/if}}>{{rotulo}}</option>
+        {{/each}}
+    </select>
+    {{else}}
+    <input type="{{tipo}}" class="form-control" id="{{nome}}" name="{{nome}}" value="{{valor}}"
+        placeholder="{{placeholder}}" {{#if obrigatorio}}required{{/if}}
+        {{#if (eq tipo 'number')}}min="0"{{/if}}>
+    {{/if}}
+
+    {{#if ajuda}}
+    <div class="form-text">{{ajuda}}</div>
+    {{/if}}
+    {{/if}}
+</div>
